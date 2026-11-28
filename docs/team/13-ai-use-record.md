@@ -2,7 +2,6 @@
 
 **Rule for this project:** AI may draft; the team must be able to explain, rerun and defend every artefact. Anything you cannot explain in the viva loses marks.
 
-
 | # | Date | Tool | Task | What AI produced | What the team verified / changed | Understood by |
 |---|---|---|---|---|---|---|
 | 1 | 24-11-26 | Claude (Anthropic) | Repository selection | Shortlist of 5 repos; checked licence, size, business logic by cloning; chose LeaveDesk (MIT, Flask+React+SQLite) | Team confirmed licence file, ran upstream tests (53 pass), registered in the sheet | Saliha Noor |
