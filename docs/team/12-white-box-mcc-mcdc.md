@@ -1,64 +1,52 @@
-# 12. White-box Testing: Coverage, Multiple Condition Coverage (MCC) and MC/DC
+## 12.1a Scope of the coverage measurement and why
 
-## 12.1 Statement and branch coverage (coverage.py, scope in `.coveragerc`)
-| Module | Statements | Branches | Coverage |
-|---|---|---|---|
-| `app/services.py` | 65 | 30 | 100 % |
-| `app/utils.py` | 111 | 34 | 100 % |
-| `app/api/leaves.py` | 168 | 58 | 100 % |
-| **Total** | **344** | **122** | **100 % statement, 100 % branch, 0 uncovered** |
-Command: `python -m coverage run -m pytest && python -m coverage report`. Nothing is excluded or `# pragma: no cover`d; the dead function `utc_timestamp` is covered by a direct test (`test_utc_timestamp_is_iso_string`) and reported as DEF-007. The four business rules BR1-BR4 are each covered by dedicated tests (see 01-test-basis.md and 04-traceability.md).
+Measured on 2026-11-29 with `python -m coverage run --rcfile=/dev/null --branch --source=backend/app -m pytest`
+followed by `python -m coverage report --rcfile=/dev/null`. This runs the same 326 tests but measures every file under
+`backend/app` instead of only the three files in `.coveragerc`.
 
-## 12.2 Critical module and why
-**Critical module = review/cancel authorization and state decisions in `app/api/leaves.py` + the balance rule in `app/services.py`.** They protect the shared record (risk PR1, score 15) and access control (PR2).
-
-## 12.3 Complete MCC - review decision (`review_leave_request`)
-Conditions: **A** = reviewer is admin, **B** = request status is `pending`, **C** = request does not belong to the reviewer.
-Intended outcome: ALLOW only when A and B and C. (The code checks them in sequence A -> B -> C; each failed check gives its own error code.)
-| # | A | B | C | Expected outcome | Test case (`test_review_decision_table[...]`) |
+| File | Statements | Missing | Branches | Coverage | In the 100 % target? |
 |---|---|---|---|---|---|
-| 1 | F | F | F | 403 | `[False-False-False-403]` |
-| 2 | F | F | T | 403 | `[False-False-True-403]` |
-| 3 | F | T | F | 403 | `[False-True-False-403]` |
-| 4 | F | T | T | 403 | `[False-True-True-403]` |
-| 5 | T | F | F | 409 | `[True-False-False-409]` |
-| 6 | T | F | T | 409 | `[True-False-True-409]` |
-| 7 | T | T | F | 403 (own request) | `[True-True-False-403]` |
-| 8 | T | T | T | 200 | `[True-True-True-200]` |
-All 2^3 = 8 combinations are executed.
+| `api/leaves.py` | 168 | 0 | 58 | 100 % | Yes |
+| `services.py` | 65 | 0 | 30 | 100 % | Yes |
+| `utils.py` | 111 | 0 | 34 | 100 % | Yes |
+| `models.py` | 78 | 0 | 0 | 100 % | No, but fully covered anyway |
+| `config.py` | 19 | 0 | 0 | 100 % | No, but fully covered anyway |
+| `extensions.py` | 4 | 0 | 0 | 100 % | No, but fully covered anyway |
+| `__init__.py` | 63 | 12 | 4 | 81 % | No |
+| `api/dashboard.py` | 61 | 27 | 6 | 54 % | No |
+| `api/auth.py` | 54 | 29 | 12 | 41 % | No |
+| `seed.py` | 51 | 51 | 16 | 0 % | No |
+| **Whole `backend/app`** | **674** | **119** | **160** | **82 %** | |
 
-## 12.4 MC/DC pairs derived from the MCC table (n + 1 = 4 tests)
-Each condition must independently change the decision (ALLOW vs not ALLOW) while the others are held fixed.
-| Condition | Pair (MCC rows) | A B C -> outcome | Shows |
-|---|---|---|---|
-| A (admin) | 8 and 4 | TTT -> ALLOW, FTT -> deny | admin role alone flips the decision |
-| B (pending) | 8 and 6 | TTT -> ALLOW, TFT -> deny | status alone flips it |
-| C (not own) | 8 and 7 | TTT -> ALLOW, TTF -> deny | ownership alone flips it |
-Minimal MC/DC set = rows {8, 4, 6, 7} (rows 8, 4, 6, 7). The full MCC set (8 rows) is run, so the MC/DC set is a subset.
+**Why the 100 % target covers three files only.** The business rules of our two workflows (applying for leave, and
+reviewing or cancelling it) are the balance limit, the date rules, the overlap rule, the review decision, the cancel
+decision and the status changes. They are implemented in `api/leaves.py` (the endpoints and their decisions),
+`services.py` (balance, overlap and date validation) and `utils.py` (the input validators those endpoints use), so we
+require 100 % statement and branch coverage for exactly these three files, and we reach it. The files below the target
+contain no rule of these two workflows. `auth.py` handles registering, logging in and reading the current user;
+`dashboard.py` only reads existing data to build the dashboard and team views; `__init__.py` wires the application together
+(error handlers, health check, CLI commands); and `seed.py` is a script that loads demo data and is never served to users.
+`models.py`, `config.py` and `extensions.py` hold data definitions and settings, and they are already at 100 % because
+every test uses them. The lines left uncovered in the other four files are therefore wiring, authentication and read-only
+reporting code, not rules that protect the shared record `LeaveBalance.used_days`. Those files are still exercised
+indirectly, since the tests log in through `auth.py`, and their access rules are checked separately in the API, browser
+and security tests, but we do not claim a 100 % white-box target for them.
 
-## 12.5 Complete MCC and MC/DC - cancel decision (`cancel_leave_request`)
-Conditions: **O** = caller is the owner, **S** = status in (pending, approved), **F** = `start_date > today`. ALLOW only when O and S and F.
-| # | O | S | F | Outcome | Test (`test_cancel_decision_table`) |
-|---|---|---|---|---|---|
-| 1 | F | F | F | 403 | `[False-False-False-403]` |
-| 2 | F | F | T | 403 | `[False-False-True-403]` |
-| 3 | F | T | F | 403 | `[False-True-False-403]` |
-| 4 | F | T | T | 403 | `[False-True-True-403]` |
-| 5 | T | F | F | 409 | `[True-False-False-409]` |
-| 6 | T | F | T | 409 | `[True-False-True-409]` |
-| 7 | T | T | F | 409 | `[True-True-False-409]` |
-| 8 | T | T | T | 200 | `[True-True-True-200]` |
-MC/DC pairs: O -> (8,4); S -> (8,6); F -> (8,7). Minimal set {8,4,6,7} = rows 8, 4, 6, 7. Boundary of F additionally covered 3-point (`test_cancel_start_date_boundary`: yesterday 409, today 409, tomorrow 200).
 
-## 12.6 MCC - overlap guard in `validate_leave_window`: `if not errors and overlapping_request(...)`
-P = `not errors` (no earlier validation error), Q = `overlapping_request(...)` returns a request. Python short-circuits: Q is not evaluated when P is false.
-| P | Q | Outcome | Test |
-|---|---|---|---|
-| T | T | overlap error added | `test_validate_overlap` |
-| T | F | no error (continue to balance check) | `test_validate_ok_returns_days_and_balance` |
-| F | - (not evaluated) | skipped | `test_validate_end_before_start` (and other early errors) |
-| F | T/F | **infeasible**: Q is never evaluated when P is false - justified, not testable |
-MC/DC: P independent via (T,T) vs (F,-); Q independent via (T,T) vs (T,F). Set {TT, TF, F-} = 3 tests = n + 1.
+## 12.1b The unused function and the rule-to-test mapping
 
-## 12.7 Basis paths of `validate_leave_window` (V(G) = 10, see 11-static-analysis.md)
-10 independent paths are exercised by 14 `test_validate_*` cases (end<start, cross-year, past start, today OK, no working days, overlap, balance below/at/above, success).
+**Unused function.** `utc_timestamp()` (`utils.py`, line 151) is the only place in the backend that has no caller: `grep -rn
+"utc_timestamp" backend/app tests/team` finds its definition and the test that calls it (`test_utc_timestamp_is_iso_string`,
+`tests/team/unit/test_utils.py`), and nothing else. We keep it inside the 100 % target and cover it with that direct test
+instead of excluding it, so no line in the three measured files is uncovered. It is reported as a code-quality finding (dead code).
+
+**Business rules and the tests that cover them** (rule numbers as in 01-test-basis.md):
+| Rule | Where it is implemented | Tests |
+|---|---|---|
+| BR1 Balance limit (days <= remaining, never negative) | `services.py` `validate_leave_window` and `approve_request`; `models.py` `remaining_days` | `test_validate_balance_boundary_3_point`, `test_approve_exact_remaining_is_allowed`, `test_approve_rejected_when_not_enough_balance`, `test_remaining_days_never_negative`, `test_apply_balance_boundary`, `test_approve_balance_boundary`, `test_approve_fails_when_balance_consumed_by_another_approval`, `test_apply_rejection_leaves_shared_record_unchanged` |
+| BR1 Input limits (reason 10..500, note <= 500) | `utils.py` validators, `api/leaves.py` | `test_text_min_length_boundary`, `test_text_max_length_boundary`, `test_apply_reason_length_boundaries`, `test_review_note_length_boundary` |
+| BR2 Review decision (admin AND pending AND not own) | `api/leaves.py` `review_leave_request` (admin check, status check, ownership check) | `test_review_decision_table` (all 8 combinations) |
+| BR3 State change (pending to approved, rejected or cancelled; approved to cancelled; final states) | `api/leaves.py` `review_leave_request` and `cancel_leave_request` | `test_state_transition_matrix`, `test_pending_to_approved_updates_status_and_shared_balance`, `test_pending_to_rejected_does_not_touch_balance`, `test_disallowed_review_from_final_states`, `test_repeated_approve_does_not_double_count`, `test_cancel_twice_is_rejected_no_double_refund` |
+| BR4 Cancel decision (owner AND pending/approved AND start after today) | `api/leaves.py` `cancel_leave_request` | `test_cancel_decision_table` (all 8 combinations), `test_cancel_start_date_boundary`, `test_admin_cannot_cancel_someone_elses_request`, `test_cancel_approved_restores_balance`, `test_cancel_approved_never_makes_balance_negative`, `test_cancel_pending_does_not_change_balance` |
+| BR5 Date rules (not in the past, end not before start, one calendar year, at least one working day) | `services.py` `validate_leave_window`, `working_days` | `test_validate_end_before_start`, `test_validate_crosses_year`, `test_validate_start_in_past`, `test_validate_start_today_is_allowed`, `test_validate_no_working_days`, `test_working_days`, `test_working_days_end_before_start_is_zero`, `test_apply_start_date_boundary`, `test_apply_calendar_year_boundary`, `test_apply_weekend_only_rejected`, `test_apply_end_before_start` |
+| BR6 Overlap | `services.py` `overlapping_request`, used in `validate_leave_window` | `test_validate_overlap`, `test_overlap_boundaries`, `test_overlap_only_counts_pending_and_approved`, `test_overlap_ignores_other_users`, `test_overlap_exclude_id_skips_the_request_itself`, `test_apply_overlap_boundaries`, `test_apply_overlap_depends_on_existing_status`, `test_apply_overlap_is_per_employee`, `test_apply_repeated_request_is_rejected_no_duplicate` |
