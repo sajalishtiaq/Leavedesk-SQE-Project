@@ -4,7 +4,9 @@
       "/home/sajal/.nvm/versions/node/v20.20.2/bin/node",
       "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/node_modules/.bin/playwright",
       "test",
-      "tests/a11y.spec.ts"
+      "tests/uc1-apply.spec.ts",
+      "tests/uc2-review.spec.ts",
+      "tests/access.spec.ts"
     ],
     "configFile": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/playwright.config.ts",
     "rootDir": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests",
@@ -59,7 +61,11 @@
           "baseURL": "http://localhost:5173",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure",
-          "ignoreHTTPSErrors": false,
+          "proxy": {
+            "server": "http://127.0.0.1:8090",
+            "bypass": "<-loopback>"
+          },
+          "ignoreHTTPSErrors": true,
           "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
           "viewport": {
             "width": 1280,
@@ -113,14 +119,14 @@
   },
   "suites": [
     {
-      "title": "a11y.spec.ts",
-      "file": "a11y.spec.ts",
+      "title": "access.spec.ts",
+      "file": "access.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "KB-1 keyboard: focus order through the apply form and keyboard submit",
-          "ok": true,
+          "title": "ACC access decisions across roles",
+          "ok": false,
           "tags": [],
           "tests": [
             {
@@ -133,245 +139,928 @@
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 7592,
-                  "errors": [],
+                  "status": "failed",
+                  "duration": 2087,
+                  "error": {
+                    "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m",
+                    "stack": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\n    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/access.spec.ts:23:17",
+                    "location": {
+                      "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                      "column": 36,
+                      "line": 29
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                        "column": 36,
+                        "line": 29
+                      },
+                      "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n\n\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }\n\u001b[2m    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\u001b[22m\n\u001b[2m    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/access.spec.ts:23:17\u001b[22m"
+                    }
+                  ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T14:53:38.605Z",
+                  "startTime": "2026-11-29T16:52:19.316Z",
                   "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "aa3ad05f8c0e05077efb-dc5282db20dd57dee0b2",
-          "file": "a11y.spec.ts",
-          "line": 23,
-          "column": 1
-        },
-        {
-          "title": "AX-1 axe scan: login screen",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [
-                {
-                  "type": "axe",
-                  "description": "login: 1 violation(s)"
-                }
-              ],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 2841,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-29T14:53:48.985Z",
-                  "annotations": [
+                  "attachments": [
                     {
-                      "type": "axe",
-                      "description": "login: 1 violation(s)"
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/access-ACC-access-decisions-across-roles-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/access-ACC-access-decisions-across-roles-chromium/error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/access-ACC-access-decisions-across-roles-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/access-ACC-access-decisions-across-roles-chromium/trace.zip"
                     }
                   ],
-                  "attachments": []
+                  "errorLocation": {
+                    "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                    "column": 36,
+                    "line": 29
+                  }
                 }
               ],
-              "status": "expected"
+              "status": "unexpected"
             }
           ],
-          "id": "aa3ad05f8c0e05077efb-d214e059de91ec60c6a8",
-          "file": "a11y.spec.ts",
-          "line": 55,
+          "id": "9e7a053a61b60e2af93d-c155b77609a37d07022c",
+          "file": "access.spec.ts",
+          "line": 22,
           "column": 1
-        },
+        }
+      ]
+    },
+    {
+      "title": "uc1-apply.spec.ts",
+      "file": "uc1-apply.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
         {
-          "title": "AX-2 axe scan: apply-leave screen (UC-1) with the form open",
-          "ok": true,
-          "tags": [],
-          "tests": [
+          "title": "UC-1 Apply for leave",
+          "file": "uc1-apply.spec.ts",
+          "line": 14,
+          "column": 6,
+          "specs": [
             {
-              "timeout": 30000,
-              "annotations": [
+              "title": "UC1-MAIN valid single-day request is created as pending",
+              "ok": false,
+              "tags": [],
+              "tests": [
                 {
-                  "type": "axe",
-                  "description": "apply_leave: 1 violation(s)"
-                }
-              ],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 5371,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-29T14:53:51.860Z",
-                  "annotations": [
-                    {
-                      "type": "axe",
-                      "description": "apply_leave: 1 violation(s)"
-                    }
-                  ],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "aa3ad05f8c0e05077efb-cceda9e433f9bbf59f12",
-          "file": "a11y.spec.ts",
-          "line": 61,
-          "column": 1
-        },
-        {
-          "title": "AX-3 axe scan: my leave list and cancel (UC-3)",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [
-                {
-                  "type": "axe",
-                  "description": "my_leave: 1 violation(s)"
-                }
-              ],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 7835,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-29T14:53:57.263Z",
-                  "annotations": [
-                    {
-                      "type": "axe",
-                      "description": "my_leave: 1 violation(s)"
-                    }
-                  ],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "aa3ad05f8c0e05077efb-07cd20278cece1f022c5",
-          "file": "a11y.spec.ts",
-          "line": 68,
-          "column": 1
-        },
-        {
-          "title": "AX-4 axe scan: approvals screen (UC-2)",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [
-                {
-                  "type": "axe",
-                  "description": "approvals: 1 violation(s)"
-                }
-              ],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 6810,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-29T14:54:05.142Z",
-                  "annotations": [
-                    {
-                      "type": "axe",
-                      "description": "approvals: 1 violation(s)"
-                    }
-                  ],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "aa3ad05f8c0e05077efb-207cae88761d7fd80247",
-          "file": "a11y.spec.ts",
-          "line": 77,
-          "column": 1
-        },
-        {
-          "title": "KB-2 apply form: focus enters the dialog, errors are announced and linked, focus returns on close",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 30000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 4034,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-11-29T14:54:12.005Z",
+                  "timeout": 30000,
                   "annotations": [],
-                  "attachments": []
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1407,
+                      "error": {
+                        "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m",
+                        "stack": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\n    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc1-apply.spec.ts:16:15",
+                        "location": {
+                          "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                          "column": 36,
+                          "line": 29
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                            "column": 36,
+                            "line": 29
+                          },
+                          "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n\n\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }\n\u001b[2m    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\u001b[22m\n\u001b[2m    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc1-apply.spec.ts:16:15\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T16:52:28.849Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-l-f7d38-quest-is-created-as-pending-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-l-f7d38-quest-is-created-as-pending-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-l-f7d38-quest-is-created-as-pending-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                        "column": 36,
+                        "line": 29
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
                 }
               ],
-              "status": "expected"
+              "id": "d6f82c080f1edca59936-b8f3c0b7515f933bb254",
+              "file": "uc1-apply.spec.ts",
+              "line": 15,
+              "column": 3
+            },
+            {
+              "title": "UC1-A1 sick leave type",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1422,
+                      "error": {
+                        "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m",
+                        "stack": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\n    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc1-apply.spec.ts:31:15",
+                        "location": {
+                          "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                          "column": 36,
+                          "line": 29
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                            "column": 36,
+                            "line": 29
+                          },
+                          "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n\n\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }\n\u001b[2m    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\u001b[22m\n\u001b[2m    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc1-apply.spec.ts:31:15\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T16:52:36.126Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-leave-UC1-A1-sick-leave-type-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-leave-UC1-A1-sick-leave-type-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-leave-UC1-A1-sick-leave-type-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                        "column": 36,
+                        "line": 29
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d6f82c080f1edca59936-05936fbe441cc695b7ad",
+              "file": "uc1-apply.spec.ts",
+              "line": 30,
+              "column": 3
+            },
+            {
+              "title": "UC1-A2 range spanning a weekend counts only working days",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1215,
+                      "error": {
+                        "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m",
+                        "stack": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\n    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc1-apply.spec.ts:44:15",
+                        "location": {
+                          "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                          "column": 36,
+                          "line": 29
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                            "column": 36,
+                            "line": 29
+                          },
+                          "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n\n\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }\n\u001b[2m    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\u001b[22m\n\u001b[2m    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc1-apply.spec.ts:44:15\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T16:52:45.416Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-l-51e1c-nd-counts-only-working-days-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-l-51e1c-nd-counts-only-working-days-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-l-51e1c-nd-counts-only-working-days-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                        "column": 36,
+                        "line": 29
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d6f82c080f1edca59936-be4cb3315eb5ac85b4dd",
+              "file": "uc1-apply.spec.ts",
+              "line": 43,
+              "column": 3
+            },
+            {
+              "title": "UC1-E1 reason too short is rejected, then corrected",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1487,
+                      "error": {
+                        "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m",
+                        "stack": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\n    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc1-apply.spec.ts:54:15",
+                        "location": {
+                          "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                          "column": 36,
+                          "line": 29
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                            "column": 36,
+                            "line": 29
+                          },
+                          "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n\n\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }\n\u001b[2m    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\u001b[22m\n\u001b[2m    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc1-apply.spec.ts:54:15\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T16:52:52.246Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-l-19ff9--is-rejected-then-corrected-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-l-19ff9--is-rejected-then-corrected-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-l-19ff9--is-rejected-then-corrected-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                        "column": 36,
+                        "line": 29
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d6f82c080f1edca59936-d5674dd358307795b1af",
+              "file": "uc1-apply.spec.ts",
+              "line": 53,
+              "column": 3
+            },
+            {
+              "title": "UC1-E2 more days than the balance: server explains, then corrected",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2117,
+                      "error": {
+                        "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m",
+                        "stack": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\n    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc1-apply.spec.ts:69:15",
+                        "location": {
+                          "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                          "column": 36,
+                          "line": 29
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                            "column": 36,
+                            "line": 29
+                          },
+                          "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n\n\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }\n\u001b[2m    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\u001b[22m\n\u001b[2m    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc1-apply.spec.ts:69:15\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T16:52:59.488Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-l-168ca-ver-explains-then-corrected-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-l-168ca-ver-explains-then-corrected-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-l-168ca-ver-explains-then-corrected-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                        "column": 36,
+                        "line": 29
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d6f82c080f1edca59936-e402e16c88b382373026",
+              "file": "uc1-apply.spec.ts",
+              "line": 68,
+              "column": 3
+            },
+            {
+              "title": "UC1-E3 overlapping request is refused, no duplicate created",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1256,
+                      "error": {
+                        "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m",
+                        "stack": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\n    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc1-apply.spec.ts:84:15",
+                        "location": {
+                          "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                          "column": 36,
+                          "line": 29
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                            "column": 36,
+                            "line": 29
+                          },
+                          "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n\n\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }\n\u001b[2m    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\u001b[22m\n\u001b[2m    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc1-apply.spec.ts:84:15\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T16:53:09.978Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-l-d634a-efused-no-duplicate-created-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-l-d634a-efused-no-duplicate-created-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc1-apply-UC-1-Apply-for-l-d634a-efused-no-duplicate-created-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                        "column": 36,
+                        "line": 29
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d6f82c080f1edca59936-218c75fbfeffd09076b8",
+              "file": "uc1-apply.spec.ts",
+              "line": 83,
+              "column": 3
             }
-          ],
-          "id": "aa3ad05f8c0e05077efb-063a85197228f095be7f",
-          "file": "a11y.spec.ts",
-          "line": 88,
-          "column": 1
+          ]
+        }
+      ]
+    },
+    {
+      "title": "uc2-review.spec.ts",
+      "file": "uc2-review.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "UC-2 Review leave",
+          "file": "uc2-review.spec.ts",
+          "line": 21,
+          "column": 6,
+          "specs": [
+            {
+              "title": "UC2-MAIN approve pending request consumes balance",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1943,
+                      "error": {
+                        "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m",
+                        "stack": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\n    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc2-review.spec.ts:23:15",
+                        "location": {
+                          "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                          "column": 36,
+                          "line": 29
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                            "column": 36,
+                            "line": 29
+                          },
+                          "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n\n\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }\n\u001b[2m    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\u001b[22m\n\u001b[2m    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc2-review.spec.ts:23:15\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T16:53:19.530Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc2-review-UC-2-Review-lea-4d30e-ng-request-consumes-balance-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc2-review-UC-2-Review-lea-4d30e-ng-request-consumes-balance-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc2-review-UC-2-Review-lea-4d30e-ng-request-consumes-balance-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                        "column": 36,
+                        "line": 29
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c1fbd5e2ca09d9a90974-5761e0de5011d4e24e85",
+              "file": "uc2-review.spec.ts",
+              "line": 22,
+              "column": 3
+            },
+            {
+              "title": "UC2-A1 reject with a note leaves balance unchanged",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1343,
+                      "error": {
+                        "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m",
+                        "stack": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\n    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc2-review.spec.ts:34:15",
+                        "location": {
+                          "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                          "column": 36,
+                          "line": 29
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                            "column": 36,
+                            "line": 29
+                          },
+                          "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n\n\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }\n\u001b[2m    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\u001b[22m\n\u001b[2m    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc2-review.spec.ts:34:15\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T16:53:28.415Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc2-review-UC-2-Review-lea-b88b4-te-leaves-balance-unchanged-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc2-review-UC-2-Review-lea-b88b4-te-leaves-balance-unchanged-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc2-review-UC-2-Review-lea-b88b4-te-leaves-balance-unchanged-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                        "column": 36,
+                        "line": 29
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c1fbd5e2ca09d9a90974-e2e6be7890741c8ed8cc",
+              "file": "uc2-review.spec.ts",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "UC2-A2 approved request is listed under the Approved tab",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1636,
+                      "error": {
+                        "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m",
+                        "stack": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\n    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc2-review.spec.ts:48:15",
+                        "location": {
+                          "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                          "column": 36,
+                          "line": 29
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                            "column": 36,
+                            "line": 29
+                          },
+                          "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n\n\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }\n\u001b[2m    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\u001b[22m\n\u001b[2m    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc2-review.spec.ts:48:15\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T16:53:35.868Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc2-review-UC-2-Review-lea-04b5a-sted-under-the-Approved-tab-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc2-review-UC-2-Review-lea-04b5a-sted-under-the-Approved-tab-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc2-review-UC-2-Review-lea-04b5a-sted-under-the-Approved-tab-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                        "column": 36,
+                        "line": 29
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c1fbd5e2ca09d9a90974-c5873682fc230a6a65ca",
+              "file": "uc2-review.spec.ts",
+              "line": 47,
+              "column": 3
+            },
+            {
+              "title": "UC2-E1 reject without a note shows what to correct",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2406,
+                      "error": {
+                        "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m",
+                        "stack": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\n    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc2-review.spec.ts:59:15",
+                        "location": {
+                          "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                          "column": 36,
+                          "line": 29
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                            "column": 36,
+                            "line": 29
+                          },
+                          "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n\n\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }\n\u001b[2m    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\u001b[22m\n\u001b[2m    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc2-review.spec.ts:59:15\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T16:53:44.439Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc2-review-UC-2-Review-lea-15cb3--note-shows-what-to-correct-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc2-review-UC-2-Review-lea-15cb3--note-shows-what-to-correct-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc2-review-UC-2-Review-lea-15cb3--note-shows-what-to-correct-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                        "column": 36,
+                        "line": 29
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c1fbd5e2ca09d9a90974-c9d77543b6033bcd760c",
+              "file": "uc2-review.spec.ts",
+              "line": 58,
+              "column": 3
+            },
+            {
+              "title": "UC2-E2 second approval fails when balance is exhausted",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1557,
+                      "error": {
+                        "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m",
+                        "stack": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\n    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc2-review.spec.ts:73:15",
+                        "location": {
+                          "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                          "column": 36,
+                          "line": 29
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                            "column": 36,
+                            "line": 29
+                          },
+                          "message": "Error: register\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m502\u001b[39m\n\n\u001b[90m   at \u001b[39mhelpers.ts:29\n\n \u001b[90m 27 |\u001b[39m     data\u001b[33m:\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m department\u001b[33m:\u001b[39m \u001b[32m'QA Automation'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 28 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'register'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m   \u001b[36mconst\u001b[39m body \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mreturn\u001b[39m { name\u001b[33m,\u001b[39m email\u001b[33m,\u001b[39m password\u001b[33m:\u001b[39m \u001b[32m'password123'\u001b[39m\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39muser\u001b[33m.\u001b[39mid\u001b[33m,\u001b[39m token\u001b[33m:\u001b[39m body\u001b[33m.\u001b[39maccess_token }\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m }\n\u001b[2m    at registerEmployee (/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts:29:36)\u001b[22m\n\u001b[2m    at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/uc2-review.spec.ts:73:15\u001b[22m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T16:53:55.453Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc2-review-UC-2-Review-lea-9dde8-s-when-balance-is-exhausted-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc2-review-UC-2-Review-lea-9dde8-s-when-balance-is-exhausted-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/test-results/uc2-review-UC-2-Review-lea-9dde8-s-when-balance-is-exhausted-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/helpers.ts",
+                        "column": 36,
+                        "line": 29
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c1fbd5e2ca09d9a90974-2c58d4b48b0d5397bd04",
+              "file": "uc2-review.spec.ts",
+              "line": 72,
+              "column": 3
+            }
+          ]
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-29T14:53:34.543Z",
-    "duration": 40677.37,
-    "expected": 6,
+    "startTime": "2026-11-29T16:52:13.243Z",
+    "duration": 99209.79299999999,
+    "expected": 0,
     "skipped": 0,
-    "unexpected": 0,
+    "unexpected": 12,
     "flaky": 0
   }
 }
