@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › tests/a11y.spec.ts:23:1 › KB-1 keyboard: focus order through the apply form and keyboard submit (6.6s)
+
+  1 passed (11.2s)

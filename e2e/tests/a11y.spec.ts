@@ -82,3 +82,28 @@ test('AX-4 axe scan: approvals screen (UC-2)', async ({ page, request }) => {
   await expect(page.getByRole('heading', { name: 'Leave approvals' })).toBeVisible();
   await scan(page, 'approvals');
 });
+
+// APPEND to the end of e2e/tests/a11y.spec.ts
+// KB-2: form feedback and focus handling. It FAILS on the unfixed code and PASSES after the fix.
+test('KB-2 apply form: focus enters the dialog, errors are announced and linked, focus returns on close', async ({ page, request }) => {
+  const u = await registerEmployee(request, 'kb2');
+  await uiLogin(page, u.email, u.password);
+  const dialog = await openApplyDialog(page);
+
+  // 1) focus is inside the dialog as soon as it opens
+  await expect.poll(() => page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]'))).toBe(true);
+
+  // 2) submit the empty form: the Reason field is flagged, and its error is linked and announced
+  await dialog.getByRole('button', { name: 'Send request' }).click();
+  const reason = dialog.getByLabel('Reason');
+  await expect(reason).toHaveAttribute('aria-invalid', 'true');
+  const describedBy = await reason.getAttribute('aria-describedby');
+  expect(describedBy, 'Reason must point to its error message').toBeTruthy();
+  await expect(page.locator(`#${describedBy}`)).toContainText('at least 10 characters');
+  await expect(dialog.getByRole('alert').first()).toBeVisible();
+
+  // 3) Escape closes the dialog and focus goes back to the button that opened it
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole('button', { name: /Request (time off|leave)/ }).first()).toBeFocused();
+});

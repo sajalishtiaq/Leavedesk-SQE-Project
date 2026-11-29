@@ -1,0 +1,9 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 [chromium] › tests/a11y.spec.ts:55:1 › AX-1 axe scan: login screen (4.7s)
+  ✓  2 [chromium] › tests/a11y.spec.ts:61:1 › AX-2 axe scan: apply-leave screen (UC-1) with the form open (5.8s)
+  ✓  3 [chromium] › tests/a11y.spec.ts:68:1 › AX-3 axe scan: my leave list and cancel (UC-3) (5.1s)
+  ✓  4 [chromium] › tests/a11y.spec.ts:77:1 › AX-4 axe scan: approvals screen (UC-2) (5.1s)
+
+  4 passed (27.2s)

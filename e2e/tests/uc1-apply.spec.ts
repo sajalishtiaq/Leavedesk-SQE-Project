@@ -31,8 +31,9 @@ test.describe('UC-1 Apply for leave', () => {
     const u = await registerEmployee(request, 'uc1a1');
     await uiLogin(page, u.email, u.password);
     const dialog = await openApplyDialog(page);
-    await dialog.getByLabel('Leave type').selectOption({ index: 1 });
-    await fillApply(dialog, day(1), day(1), 'Doctor appointment follow-up');
+    const type = dialog.getByLabel('Leave type');
+    const sickId = await type.locator('option', { hasText: 'Sick' }).getAttribute('value');
+    await type.selectOption(sickId!);await fillApply(dialog, day(1), day(1), 'Doctor appointment follow-up');
     await dialog.getByRole('button', { name: 'Send request' }).click();
     await expect(page.getByText(SENT)).toBeVisible();
     const list = await listRequests(request, u.token);

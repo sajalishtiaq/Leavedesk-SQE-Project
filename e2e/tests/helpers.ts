@@ -68,12 +68,18 @@ export async function uiLogin(page: Page, email: string, password: string) {
   await page.goto('/login');
   await page.getByLabel('Work email').fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
-  await page.getByRole('button', { name: 'Sign in' }).click();
+  // Wait for the login response before the test navigates anywhere else.
+  const [response] = await Promise.all([
+    page.waitForResponse((r) => r.url().includes('/api/auth/login') && r.request().method() === 'POST'),
+    page.getByRole('button', { name: 'Sign in' }).click(),
+  ]);
+  // On success the app stores the token and moves to the dashboard; on failure (e.g. UC4-E1 wrong password) stay on the form.
+  if (response.ok()) await page.waitForURL((url) => url.pathname === '/');
 }
 
 export async function openApplyDialog(page: Page) {
   await page.goto('/leave');
-  await page.getByRole('button', { name: 'Request time off' }).first().click();
+  await page.getByRole('button', { name: /Request (time off|leave)/ }).first().click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   return dialog;
