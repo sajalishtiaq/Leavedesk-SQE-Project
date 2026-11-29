@@ -45,3 +45,19 @@ Impact 1 |      |      |          |      |      |
 | Know how complete requirements coverage is | How many requirements have at least one passing test? | Requirements coverage = covered FR / 12 (see 04-traceability.md) |
 | Know the product quality trend | How many defects per size? | Defect density = defects / KLOC of tested code (344 statements ~ 0.35 KLOC) |
 | Know fix quality | How often are fixes wrong? | Reopen rate = reopened / closed defects |
+
+## 3.5 Residual risk after testing
+| Risk | Score | What the testing showed | Residual |
+|---|---|---|---|
+| PR1 balance integrity | 15 | 100 % statement and branch coverage, MCC and MC/DC on the review and cancel decisions, mutation score [mutation score], recovery tests pass; DEF-009 (balance-row race) open and concurrent approvals not tested | High until DEF-009 is fixed |
+| PR6 authentication configuration | 15 | DEF-003, DEF-004, DEF-006 open; token in localStorage; no security headers | High |
+| PR2 authorization | 10 | access matrix 9/9, decision tables pass | Low |
+| PR3 date and working-day rules | 12 | EP, BVA and mutation clean; DEF-005 boundary inconsistency (minor) | Low |
+| PR4 state machine | 12 | 4 allowed and 8 disallowed transitions pass | Low |
+| PR5 input validation | 12 | DEF-001 fixed through PR #[N]; DEF-002 open (minor) | Low |
+| PR7 persistence | 8 | 3 recovery tests pass | Low |
+| PR8 accessibility | 9 | axe and Lighthouse before and after: [a11y before and after numbers] | [Low / Medium] |
+| PR9 performance | 6 | p95 within the limit at 1 and 5 users; failures: [your failure % at 5 users] | Medium until DEF-009 is fixed |
+| PJ1 schedule and tool familiarity | 12 | scripts automate setup; weekly reports | Medium |
+| PJ2 heavy tools on laptops | 9 | SonarQube, ZAP, k6, Playwright all ran | Low |
+| PJ3 upstream disappears | 3 | fork and baseline tag | Low |
