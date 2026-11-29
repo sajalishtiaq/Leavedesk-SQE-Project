@@ -17,6 +17,10 @@ ROOT = Path(__file__).resolve().parents[1]
 AXE_DIR = ROOT / "docs/team/evidence/a11y"
 LH_DIR = ROOT / "docs/team/evidence/lighthouse"
 SCREENS = ["login", "apply_leave", "my_leave", "approvals"]
+LH_FILES = {
+    "login": "login_after_signin_dashboard",
+    "my_leave": "my_leave_uc1_uc3"
+}
 IMPACT_RANK = {"critical": 4, "serious": 3, "moderate": 2, "minor": 1, None: 0}
 # Screens used by everybody first (login, apply form), then the others.
 SCREEN_WEIGHT = {"login": 3, "apply_leave": 3, "my_leave": 2, "approvals": 1}
@@ -65,7 +69,9 @@ def load_axe(label):
 def load_lighthouse(label):
     rows, scores = [], {}
     for screen in SCREENS:
-        f = LH_DIR / f"lighthouse_{label}_{screen}.json"
+        if screen not in LH_FILES:
+            continue
+        f = LH_DIR / f"lighthouse_{label}_{LH_FILES[screen]}.json"
         if not f.exists():
             continue
         lhr = json.loads(f.read_text(encoding="utf-8"))
@@ -85,7 +91,6 @@ def load_lighthouse(label):
                         rows.append(dict(screen=screen, rule=a["id"], impact=None, help=a["title"], selector=n.get("selector", ""),
                                          html=norm(n.get("snippet")), tool=f"Lighthouse {cat_id}"))
     return rows, scores
-
 
 def merge(axe_rows, lh_rows):
     merged = {}

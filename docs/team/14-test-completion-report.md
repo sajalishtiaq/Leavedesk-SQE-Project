@@ -27,7 +27,7 @@ DEF-001, 002, 003, 004, 005, 006, 007, 008, 009 - see 09-defect-log.md. Open Maj
 | PR3/PR4 rules, state machine | Low | 100 % coverage, mutation killed |
 | PR5 validation | Medium | DEF-001 open (fix prepared), DEF-002 minor |
 | PR7 persistence | Low | recovery tests pass |
-| PR8 accessibility | Unknown | measure and fix (not yet run) |
+| PR8 accessibility | Low | measure and fix (not yet run) |
 | PR9 performance | Low | p95 <= 107 ms at 5 VUs, failures 0.25-0.38 % (DEF-009) |
 ## 14.5 Release criteria: actual vs target (update after your runs)
 | Criterion | Target | Actual |
