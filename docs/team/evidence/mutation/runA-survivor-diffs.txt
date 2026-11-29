@@ -1,0 +1,775 @@
+]633;E;read m;82aa2918-90d6-435a-b8eb-9b76118c4584]633;C=== app.services.x_balance_for__mutmut_5
+# app.services.x_balance_for__mutmut_5: survived
+--- app/services.py
++++ app/services.py
+@@ -1,6 +1,6 @@
+ def balance_for(user, leave_type, year):
+     balance = LeaveBalance.query.filter_by(
+-        user_id=user.id, leave_type_id=leave_type.id, year=year
++        leave_type_id=leave_type.id, year=year
+     ).first()
+     if balance is None:
+         balance = LeaveBalance(
+=== app.services.x_balance_for__mutmut_6
+# app.services.x_balance_for__mutmut_6: survived
+--- app/services.py
++++ app/services.py
+@@ -1,6 +1,6 @@
+ def balance_for(user, leave_type, year):
+     balance = LeaveBalance.query.filter_by(
+-        user_id=user.id, leave_type_id=leave_type.id, year=year
++        user_id=user.id, year=year
+     ).first()
+     if balance is None:
+         balance = LeaveBalance(
+=== app.services.x_balance_for__mutmut_7
+# app.services.x_balance_for__mutmut_7: survived
+--- app/services.py
++++ app/services.py
+@@ -1,7 +1,6 @@
+ def balance_for(user, leave_type, year):
+     balance = LeaveBalance.query.filter_by(
+-        user_id=user.id, leave_type_id=leave_type.id, year=year
+-    ).first()
++        user_id=user.id, leave_type_id=leave_type.id, ).first()
+     if balance is None:
+         balance = LeaveBalance(
+             user_id=user.id,
+=== app.services.x_balance_for__mutmut_14
+# app.services.x_balance_for__mutmut_14: survived
+--- app/services.py
++++ app/services.py
+@@ -8,7 +8,7 @@
+             leave_type_id=leave_type.id,
+             year=year,
+             allocated_days=leave_type.default_days,
+-            used_days=0,
++            used_days=None,
+         )
+         db.session.add(balance)
+         db.session.flush()
+=== app.services.x_balance_for__mutmut_19
+# app.services.x_balance_for__mutmut_19: survived
+--- app/services.py
++++ app/services.py
+@@ -8,8 +8,7 @@
+             leave_type_id=leave_type.id,
+             year=year,
+             allocated_days=leave_type.default_days,
+-            used_days=0,
+-        )
++            )
+         db.session.add(balance)
+         db.session.flush()
+     return balance
+=== app.services.x_balances_for__mutmut_7
+# app.services.x_balances_for__mutmut_7: survived
+--- app/services.py
++++ app/services.py
+@@ -1,5 +1,5 @@
+ def balances_for(user, year):
+     return [
+         balance_for(user, leave_type, year)
+-        for leave_type in LeaveType.query.order_by(LeaveType.sort_order.asc()).all()
++        for leave_type in LeaveType.query.order_by(None).all()
+     ]
+=== app.services.x_overlapping_request__mutmut_20
+# app.services.x_overlapping_request__mutmut_20: survived
+--- app/services.py
++++ app/services.py
+@@ -6,5 +6,5 @@
+         LeaveRequest.end_date >= start,
+     )
+     if exclude_id is not None:
+-        query = query.filter(LeaveRequest.id != exclude_id)
++        query = query.filter(None)
+     return query.first()
+=== app.services.x_validate_leave_window__mutmut_3
+# app.services.x_validate_leave_window__mutmut_3: survived
+--- app/services.py
++++ app/services.py
+@@ -3,7 +3,7 @@
+     errors = {}
+ 
+     if end < start:
+-        errors["end_date"] = "End date cannot be before the start date."
++        errors["end_date"] = None
+     elif start.year != end.year:
+         errors["end_date"] = "A leave request cannot span two calendar years."
+     elif start < date.today():
+=== app.services.x_validate_leave_window__mutmut_6
+# app.services.x_validate_leave_window__mutmut_6: survived
+--- app/services.py
++++ app/services.py
+@@ -3,7 +3,7 @@
+     errors = {}
+ 
+     if end < start:
+-        errors["end_date"] = "End date cannot be before the start date."
++        errors["end_date"] = "XXEnd date cannot be before the start date.XX"
+     elif start.year != end.year:
+         errors["end_date"] = "A leave request cannot span two calendar years."
+     elif start < date.today():
+=== app.services.x_validate_leave_window__mutmut_7
+# app.services.x_validate_leave_window__mutmut_7: survived
+--- app/services.py
++++ app/services.py
+@@ -3,7 +3,7 @@
+     errors = {}
+ 
+     if end < start:
+-        errors["end_date"] = "End date cannot be before the start date."
++        errors["end_date"] = "end date cannot be before the start date."
+     elif start.year != end.year:
+         errors["end_date"] = "A leave request cannot span two calendar years."
+     elif start < date.today():
+=== app.services.x_validate_leave_window__mutmut_8
+# app.services.x_validate_leave_window__mutmut_8: survived
+--- app/services.py
++++ app/services.py
+@@ -3,7 +3,7 @@
+     errors = {}
+ 
+     if end < start:
+-        errors["end_date"] = "End date cannot be before the start date."
++        errors["end_date"] = "END DATE CANNOT BE BEFORE THE START DATE."
+     elif start.year != end.year:
+         errors["end_date"] = "A leave request cannot span two calendar years."
+     elif start < date.today():
+=== app.services.x_validate_leave_window__mutmut_13
+# app.services.x_validate_leave_window__mutmut_13: survived
+--- app/services.py
++++ app/services.py
+@@ -5,7 +5,7 @@
+     if end < start:
+         errors["end_date"] = "End date cannot be before the start date."
+     elif start.year != end.year:
+-        errors["end_date"] = "A leave request cannot span two calendar years."
++        errors["end_date"] = "XXA leave request cannot span two calendar years.XX"
+     elif start < date.today():
+         errors["start_date"] = "Leave cannot start in the past."
+ 
+=== app.services.x_validate_leave_window__mutmut_14
+# app.services.x_validate_leave_window__mutmut_14: survived
+--- app/services.py
++++ app/services.py
+@@ -5,7 +5,7 @@
+     if end < start:
+         errors["end_date"] = "End date cannot be before the start date."
+     elif start.year != end.year:
+-        errors["end_date"] = "A leave request cannot span two calendar years."
++        errors["end_date"] = "a leave request cannot span two calendar years."
+     elif start < date.today():
+         errors["start_date"] = "Leave cannot start in the past."
+ 
+=== app.services.x_validate_leave_window__mutmut_17
+# app.services.x_validate_leave_window__mutmut_17: survived
+--- app/services.py
++++ app/services.py
+@@ -7,7 +7,7 @@
+     elif start.year != end.year:
+         errors["end_date"] = "A leave request cannot span two calendar years."
+     elif start < date.today():
+-        errors["start_date"] = "Leave cannot start in the past."
++        errors["start_date"] = None
+ 
+     days = 0
+     if not errors:
+=== app.services.x_validate_leave_window__mutmut_20
+# app.services.x_validate_leave_window__mutmut_20: survived
+--- app/services.py
++++ app/services.py
+@@ -7,7 +7,7 @@
+     elif start.year != end.year:
+         errors["end_date"] = "A leave request cannot span two calendar years."
+     elif start < date.today():
+-        errors["start_date"] = "Leave cannot start in the past."
++        errors["start_date"] = "XXLeave cannot start in the past.XX"
+ 
+     days = 0
+     if not errors:
+=== app.services.x_validate_leave_window__mutmut_21
+# app.services.x_validate_leave_window__mutmut_21: survived
+--- app/services.py
++++ app/services.py
+@@ -7,7 +7,7 @@
+     elif start.year != end.year:
+         errors["end_date"] = "A leave request cannot span two calendar years."
+     elif start < date.today():
+-        errors["start_date"] = "Leave cannot start in the past."
++        errors["start_date"] = "leave cannot start in the past."
+ 
+     days = 0
+     if not errors:
+=== app.services.x_validate_leave_window__mutmut_22
+# app.services.x_validate_leave_window__mutmut_22: survived
+--- app/services.py
++++ app/services.py
+@@ -7,7 +7,7 @@
+     elif start.year != end.year:
+         errors["end_date"] = "A leave request cannot span two calendar years."
+     elif start < date.today():
+-        errors["start_date"] = "Leave cannot start in the past."
++        errors["start_date"] = "LEAVE CANNOT START IN THE PAST."
+ 
+     days = 0
+     if not errors:
+=== app.services.x_validate_leave_window__mutmut_36
+# app.services.x_validate_leave_window__mutmut_36: survived
+--- app/services.py
++++ app/services.py
+@@ -13,7 +13,7 @@
+     if not errors:
+         days = working_days(start, end)
+         if days == 0:
+-            errors["end_date"] = "The selected range has no working days (Mon–Fri)."
++            errors["end_date"] = "XXThe selected range has no working days (Mon–Fri).XX"
+ 
+     if not errors and overlapping_request(user.id, start, end):
+         errors["start_date"] = (
+=== app.services.x_validate_leave_window__mutmut_37
+# app.services.x_validate_leave_window__mutmut_37: survived
+--- app/services.py
++++ app/services.py
+@@ -13,7 +13,7 @@
+     if not errors:
+         days = working_days(start, end)
+         if days == 0:
+-            errors["end_date"] = "The selected range has no working days (Mon–Fri)."
++            errors["end_date"] = "the selected range has no working days (mon–fri)."
+ 
+     if not errors and overlapping_request(user.id, start, end):
+         errors["start_date"] = (
+=== app.services.x_validate_leave_window__mutmut_50
+# app.services.x_validate_leave_window__mutmut_50: survived
+--- app/services.py
++++ app/services.py
+@@ -17,7 +17,7 @@
+ 
+     if not errors and overlapping_request(user.id, start, end):
+         errors["start_date"] = (
+-            "You already have a pending or approved request that overlaps these dates."
++            "XXYou already have a pending or approved request that overlaps these dates.XX"
+         )
+ 
+     balance = None
+=== app.services.x_validate_leave_window__mutmut_51
+# app.services.x_validate_leave_window__mutmut_51: survived
+--- app/services.py
++++ app/services.py
+@@ -17,7 +17,7 @@
+ 
+     if not errors and overlapping_request(user.id, start, end):
+         errors["start_date"] = (
+-            "You already have a pending or approved request that overlaps these dates."
++            "you already have a pending or approved request that overlaps these dates."
+         )
+ 
+     balance = None
+=== app.services.x_validate_leave_window__mutmut_63
+# app.services.x_validate_leave_window__mutmut_63: survived
+--- app/services.py
++++ app/services.py
+@@ -24,9 +24,6 @@
+     if not errors:
+         balance = balance_for(user, leave_type, year)
+         if balance.remaining_days < days:
+-            errors["leave_type_id"] = (
+-                f"Only {balance.remaining_days} day(s) of {leave_type.name} "
+-                f"remain for {year}."
+-            )
++            errors["leave_type_id"] = None
+ 
+     return days, balance, errors
+=== app.utils.xǁApiErrorǁ__init____mutmut_2
+# app.utils.xǁApiErrorǁ__init____mutmut_2: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,5 +1,5 @@
+ def __init__(self, message, status_code=400, errors=None):
+-    super().__init__(message)
++    super().__init__(None)
+     self.message = message
+     self.status_code = status_code
+     self.errors = errors
+=== app.utils.xǁValidatorǁ_label__mutmut_6
+# app.utils.xǁValidatorǁ_label__mutmut_6: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,2 +1,2 @@
+ def _label(self, key, label):
+-    return label or key.replace("_", " ").capitalize()
++    return label or key.replace("XX_XX", " ").capitalize()
+=== app.utils.xǁValidatorǁ_label__mutmut_7
+# app.utils.xǁValidatorǁ_label__mutmut_7: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,2 +1,2 @@
+ def _label(self, key, label):
+-    return label or key.replace("_", " ").capitalize()
++    return label or key.replace("_", "XX XX").capitalize()
+=== app.utils.xǁValidatorǁtext__mutmut_2
+# app.utils.xǁValidatorǁtext__mutmut_2: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,4 +1,4 @@
+-def text(self, key, label=None, required=False, max_length=500, min_length=0):
++def text(self, key, label=None, required=False, max_length=501, min_length=0):
+     label = self._label(key, label)
+     value = self.data.get(key)
+ 
+=== app.utils.xǁValidatorǁtext__mutmut_18
+# app.utils.xǁValidatorǁtext__mutmut_18: survived
+--- app/utils.py
++++ app/utils.py
+@@ -12,7 +12,7 @@
+ 
+     value = value.strip()
+     if required and not value:
+-        self.errors[key] = f"{label} is required."
++        self.errors[key] = None
+         return None
+     if len(value) < min_length:
+         self.errors[key] = f"{label} must be at least {min_length} characters."
+=== app.utils.xǁValidatorǁtext__mutmut_20
+# app.utils.xǁValidatorǁtext__mutmut_20: survived
+--- app/utils.py
++++ app/utils.py
+@@ -15,7 +15,7 @@
+         self.errors[key] = f"{label} is required."
+         return None
+     if len(value) < min_length:
+-        self.errors[key] = f"{label} must be at least {min_length} characters."
++        self.errors[key] = None
+         return None
+     if len(value) > max_length:
+         self.errors[key] = f"{label} must be under {max_length} characters."
+=== app.utils.xǁValidatorǁtext__mutmut_22
+# app.utils.xǁValidatorǁtext__mutmut_22: survived
+--- app/utils.py
++++ app/utils.py
+@@ -18,7 +18,7 @@
+         self.errors[key] = f"{label} must be at least {min_length} characters."
+         return None
+     if len(value) > max_length:
+-        self.errors[key] = f"{label} must be under {max_length} characters."
++        self.errors[key] = None
+         return None
+ 
+     return value or None
+=== app.utils.xǁValidatorǁinteger__mutmut_2
+# app.utils.xǁValidatorǁinteger__mutmut_2: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,4 +1,4 @@
+-def integer(self, key, label=None, required=False, minimum=0, maximum=None):
++def integer(self, key, label=None, required=False, minimum=1, maximum=None):
+     label = self._label(key, label)
+     value = self.data.get(key)
+ 
+=== app.utils.xǁValidatorǁinteger__mutmut_3
+# app.utils.xǁValidatorǁinteger__mutmut_3: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,5 +1,5 @@
+ def integer(self, key, label=None, required=False, minimum=0, maximum=None):
+-    label = self._label(key, label)
++    label = None
+     value = self.data.get(key)
+ 
+     if value in (None, ""):
+=== app.utils.xǁValidatorǁinteger__mutmut_5
+# app.utils.xǁValidatorǁinteger__mutmut_5: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,5 +1,5 @@
+ def integer(self, key, label=None, required=False, minimum=0, maximum=None):
+-    label = self._label(key, label)
++    label = self._label(key, None)
+     value = self.data.get(key)
+ 
+     if value in (None, ""):
+=== app.utils.xǁValidatorǁinteger__mutmut_11
+# app.utils.xǁValidatorǁinteger__mutmut_11: survived
+--- app/utils.py
++++ app/utils.py
+@@ -2,7 +2,7 @@
+     label = self._label(key, label)
+     value = self.data.get(key)
+ 
+-    if value in (None, ""):
++    if value in (None, "XXXX"):
+         if required:
+             self.errors[key] = f"{label} is required."
+         return None
+=== app.utils.xǁValidatorǁinteger__mutmut_12
+# app.utils.xǁValidatorǁinteger__mutmut_12: survived
+--- app/utils.py
++++ app/utils.py
+@@ -4,7 +4,7 @@
+ 
+     if value in (None, ""):
+         if required:
+-            self.errors[key] = f"{label} is required."
++            self.errors[key] = None
+         return None
+     if isinstance(value, bool):
+         self.errors[key] = f"{label} must be a whole number."
+=== app.utils.xǁValidatorǁinteger__mutmut_18
+# app.utils.xǁValidatorǁinteger__mutmut_18: survived
+--- app/utils.py
++++ app/utils.py
+@@ -15,7 +15,7 @@
+         self.errors[key] = f"{label} must be a whole number."
+         return None
+     if parsed < minimum:
+-        self.errors[key] = f"{label} cannot be less than {minimum}."
++        self.errors[key] = None
+         return None
+     if maximum is not None and parsed > maximum:
+         self.errors[key] = f"{label} cannot be more than {maximum}."
+=== app.utils.xǁValidatorǁinteger__mutmut_22
+# app.utils.xǁValidatorǁinteger__mutmut_22: survived
+--- app/utils.py
++++ app/utils.py
+@@ -18,6 +18,6 @@
+         self.errors[key] = f"{label} cannot be less than {minimum}."
+         return None
+     if maximum is not None and parsed > maximum:
+-        self.errors[key] = f"{label} cannot be more than {maximum}."
++        self.errors[key] = None
+         return None
+     return parsed
+=== app.utils.xǁValidatorǁdate__mutmut_2
+# app.utils.xǁValidatorǁdate__mutmut_2: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,5 +1,5 @@
+ def date(self, key, label=None, required=False):
+-    label = self._label(key, label)
++    label = None
+     value = self.data.get(key)
+ 
+     if value in (None, ""):
+=== app.utils.xǁValidatorǁdate__mutmut_4
+# app.utils.xǁValidatorǁdate__mutmut_4: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,5 +1,5 @@
+ def date(self, key, label=None, required=False):
+-    label = self._label(key, label)
++    label = self._label(key, None)
+     value = self.data.get(key)
+ 
+     if value in (None, ""):
+=== app.utils.xǁValidatorǁdate__mutmut_10
+# app.utils.xǁValidatorǁdate__mutmut_10: survived
+--- app/utils.py
++++ app/utils.py
+@@ -2,7 +2,7 @@
+     label = self._label(key, label)
+     value = self.data.get(key)
+ 
+-    if value in (None, ""):
++    if value in (None, "XXXX"):
+         if required:
+             self.errors[key] = f"{label} is required."
+         return None
+=== app.utils.xǁValidatorǁdate__mutmut_11
+# app.utils.xǁValidatorǁdate__mutmut_11: survived
+--- app/utils.py
++++ app/utils.py
+@@ -4,7 +4,7 @@
+ 
+     if value in (None, ""):
+         if required:
+-            self.errors[key] = f"{label} is required."
++            self.errors[key] = None
+         return None
+     try:
+         return date.fromisoformat(str(value))
+=== app.utils.xǁValidatorǁraise_if_errors__mutmut_1
+# app.utils.xǁValidatorǁraise_if_errors__mutmut_1: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,3 +1,3 @@
+ def raise_if_errors(self):
+     if self.errors:
+-        raise ApiError("Please check the submitted fields.", 422, self.errors)
++        raise ApiError(None, 422, self.errors)
+=== app.utils.xǁValidatorǁraise_if_errors__mutmut_7
+# app.utils.xǁValidatorǁraise_if_errors__mutmut_7: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,3 +1,3 @@
+ def raise_if_errors(self):
+     if self.errors:
+-        raise ApiError("Please check the submitted fields.", 422, self.errors)
++        raise ApiError("XXPlease check the submitted fields.XX", 422, self.errors)
+=== app.utils.xǁValidatorǁraise_if_errors__mutmut_8
+# app.utils.xǁValidatorǁraise_if_errors__mutmut_8: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,3 +1,3 @@
+ def raise_if_errors(self):
+     if self.errors:
+-        raise ApiError("Please check the submitted fields.", 422, self.errors)
++        raise ApiError("please check the submitted fields.", 422, self.errors)
+=== app.utils.xǁValidatorǁraise_if_errors__mutmut_9
+# app.utils.xǁValidatorǁraise_if_errors__mutmut_9: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,3 +1,3 @@
+ def raise_if_errors(self):
+     if self.errors:
+-        raise ApiError("Please check the submitted fields.", 422, self.errors)
++        raise ApiError("PLEASE CHECK THE SUBMITTED FIELDS.", 422, self.errors)
+=== app.utils.x_json_body__mutmut_5
+# app.utils.x_json_body__mutmut_5: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,5 +1,5 @@
+ def json_body():
+     data = request.get_json(silent=True)
+     if not isinstance(data, dict):
+-        raise ApiError("Request body must be a JSON object.", 400)
++        raise ApiError(None, 400)
+     return data
+=== app.utils.x_json_body__mutmut_7
+# app.utils.x_json_body__mutmut_7: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,5 +1,5 @@
+ def json_body():
+     data = request.get_json(silent=True)
+     if not isinstance(data, dict):
+-        raise ApiError("Request body must be a JSON object.", 400)
++        raise ApiError(400)
+     return data
+=== app.utils.x_json_body__mutmut_8
+# app.utils.x_json_body__mutmut_8: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,5 +1,5 @@
+ def json_body():
+     data = request.get_json(silent=True)
+     if not isinstance(data, dict):
+-        raise ApiError("Request body must be a JSON object.", 400)
++        raise ApiError("Request body must be a JSON object.", )
+     return data
+=== app.utils.x_json_body__mutmut_9
+# app.utils.x_json_body__mutmut_9: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,5 +1,5 @@
+ def json_body():
+     data = request.get_json(silent=True)
+     if not isinstance(data, dict):
+-        raise ApiError("Request body must be a JSON object.", 400)
++        raise ApiError("XXRequest body must be a JSON object.XX", 400)
+     return data
+=== app.utils.x_json_body__mutmut_10
+# app.utils.x_json_body__mutmut_10: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,5 +1,5 @@
+ def json_body():
+     data = request.get_json(silent=True)
+     if not isinstance(data, dict):
+-        raise ApiError("Request body must be a JSON object.", 400)
++        raise ApiError("request body must be a json object.", 400)
+     return data
+=== app.utils.x_json_body__mutmut_11
+# app.utils.x_json_body__mutmut_11: survived
+--- app/utils.py
++++ app/utils.py
+@@ -1,5 +1,5 @@
+ def json_body():
+     data = request.get_json(silent=True)
+     if not isinstance(data, dict):
+-        raise ApiError("Request body must be a JSON object.", 400)
++        raise ApiError("REQUEST BODY MUST BE A JSON OBJECT.", 400)
+     return data
+=== app.utils.x_current_user__mutmut_15
+# app.utils.x_current_user__mutmut_15: survived
+--- app/utils.py
++++ app/utils.py
+@@ -2,5 +2,5 @@
+     identity = get_jwt_identity()
+     user = db.session.get(User, int(identity))
+     if user is None or not user.is_active:
+-        raise ApiError("Account no longer exists.", 401)
++        raise ApiError("XXAccount no longer exists.XX", 401)
+     return user
+=== app.utils.x_current_user__mutmut_16
+# app.utils.x_current_user__mutmut_16: survived
+--- app/utils.py
++++ app/utils.py
+@@ -2,5 +2,5 @@
+     identity = get_jwt_identity()
+     user = db.session.get(User, int(identity))
+     if user is None or not user.is_active:
+-        raise ApiError("Account no longer exists.", 401)
++        raise ApiError("account no longer exists.", 401)
+     return user
+=== app.utils.x_pagination_args__mutmut_19
+# app.utils.x_pagination_args__mutmut_19: survived
+--- app/utils.py
++++ app/utils.py
+@@ -3,6 +3,6 @@
+         page = int(request.args.get("page", 1))
+         per_page = int(request.args.get("per_page", default_per_page))
+     except ValueError:
+-        raise ApiError("Page and per_page must be whole numbers.", 400)
++        raise ApiError(None, 400)
+ 
+     return max(page, 1), min(max(per_page, 1), 50)
+=== app.utils.x_pagination_args__mutmut_21
+# app.utils.x_pagination_args__mutmut_21: survived
+--- app/utils.py
++++ app/utils.py
+@@ -3,6 +3,6 @@
+         page = int(request.args.get("page", 1))
+         per_page = int(request.args.get("per_page", default_per_page))
+     except ValueError:
+-        raise ApiError("Page and per_page must be whole numbers.", 400)
++        raise ApiError(400)
+ 
+     return max(page, 1), min(max(per_page, 1), 50)
+=== app.utils.x_pagination_args__mutmut_22
+# app.utils.x_pagination_args__mutmut_22: survived
+--- app/utils.py
++++ app/utils.py
+@@ -3,6 +3,6 @@
+         page = int(request.args.get("page", 1))
+         per_page = int(request.args.get("per_page", default_per_page))
+     except ValueError:
+-        raise ApiError("Page and per_page must be whole numbers.", 400)
++        raise ApiError("Page and per_page must be whole numbers.", )
+ 
+     return max(page, 1), min(max(per_page, 1), 50)
+=== app.utils.x_pagination_args__mutmut_23
+# app.utils.x_pagination_args__mutmut_23: survived
+--- app/utils.py
++++ app/utils.py
+@@ -3,6 +3,6 @@
+         page = int(request.args.get("page", 1))
+         per_page = int(request.args.get("per_page", default_per_page))
+     except ValueError:
+-        raise ApiError("Page and per_page must be whole numbers.", 400)
++        raise ApiError("XXPage and per_page must be whole numbers.XX", 400)
+ 
+     return max(page, 1), min(max(per_page, 1), 50)
+=== app.utils.x_pagination_args__mutmut_24
+# app.utils.x_pagination_args__mutmut_24: survived
+--- app/utils.py
++++ app/utils.py
+@@ -3,6 +3,6 @@
+         page = int(request.args.get("page", 1))
+         per_page = int(request.args.get("per_page", default_per_page))
+     except ValueError:
+-        raise ApiError("Page and per_page must be whole numbers.", 400)
++        raise ApiError("page and per_page must be whole numbers.", 400)
+ 
+     return max(page, 1), min(max(per_page, 1), 50)
+=== app.utils.x_pagination_args__mutmut_25
+# app.utils.x_pagination_args__mutmut_25: survived
+--- app/utils.py
++++ app/utils.py
+@@ -3,6 +3,6 @@
+         page = int(request.args.get("page", 1))
+         per_page = int(request.args.get("per_page", default_per_page))
+     except ValueError:
+-        raise ApiError("Page and per_page must be whole numbers.", 400)
++        raise ApiError("PAGE AND PER_PAGE MUST BE WHOLE NUMBERS.", 400)
+ 
+     return max(page, 1), min(max(per_page, 1), 50)
+=== app.api.leaves.x_get_request_or_404__mutmut_7
+# app.api.leaves.x_get_request_or_404__mutmut_7: survived
+--- app/api/leaves.py
++++ app/api/leaves.py
+@@ -1,7 +1,7 @@
+ def get_request_or_404(request_id, user):
+     leave_request = db.session.get(LeaveRequest, request_id)
+     if leave_request is None:
+-        raise ApiError("Leave request not found.", 404)
++        raise ApiError(None, 404)
+     if leave_request.user_id != user.id and not user.is_admin:
+         raise ApiError("Leave request not found.", 404)
+     return leave_request
+=== app.api.leaves.x_get_request_or_404__mutmut_11
+# app.api.leaves.x_get_request_or_404__mutmut_11: survived
+--- app/api/leaves.py
++++ app/api/leaves.py
+@@ -1,7 +1,7 @@
+ def get_request_or_404(request_id, user):
+     leave_request = db.session.get(LeaveRequest, request_id)
+     if leave_request is None:
+-        raise ApiError("Leave request not found.", 404)
++        raise ApiError("XXLeave request not found.XX", 404)
+     if leave_request.user_id != user.id and not user.is_admin:
+         raise ApiError("Leave request not found.", 404)
+     return leave_request
+=== app.api.leaves.x_get_request_or_404__mutmut_12
+# app.api.leaves.x_get_request_or_404__mutmut_12: survived
+--- app/api/leaves.py
++++ app/api/leaves.py
+@@ -1,7 +1,7 @@
+ def get_request_or_404(request_id, user):
+     leave_request = db.session.get(LeaveRequest, request_id)
+     if leave_request is None:
+-        raise ApiError("Leave request not found.", 404)
++        raise ApiError("leave request not found.", 404)
+     if leave_request.user_id != user.id and not user.is_admin:
+         raise ApiError("Leave request not found.", 404)
+     return leave_request
+=== app.api.leaves.x_get_request_or_404__mutmut_13
+# app.api.leaves.x_get_request_or_404__mutmut_13: survived
+--- app/api/leaves.py
++++ app/api/leaves.py
+@@ -1,7 +1,7 @@
+ def get_request_or_404(request_id, user):
+     leave_request = db.session.get(LeaveRequest, request_id)
+     if leave_request is None:
+-        raise ApiError("Leave request not found.", 404)
++        raise ApiError("LEAVE REQUEST NOT FOUND.", 404)
+     if leave_request.user_id != user.id and not user.is_admin:
+         raise ApiError("Leave request not found.", 404)
+     return leave_request
+=== app.api.leaves.x_get_request_or_404__mutmut_18
+# app.api.leaves.x_get_request_or_404__mutmut_18: survived
+--- app/api/leaves.py
++++ app/api/leaves.py
+@@ -3,5 +3,5 @@
+     if leave_request is None:
+         raise ApiError("Leave request not found.", 404)
+     if leave_request.user_id != user.id and not user.is_admin:
+-        raise ApiError("Leave request not found.", 404)
++        raise ApiError(None, 404)
+     return leave_request
+=== app.api.leaves.x_get_request_or_404__mutmut_22
+# app.api.leaves.x_get_request_or_404__mutmut_22: survived
+--- app/api/leaves.py
++++ app/api/leaves.py
+@@ -3,5 +3,5 @@
+     if leave_request is None:
+         raise ApiError("Leave request not found.", 404)
+     if leave_request.user_id != user.id and not user.is_admin:
+-        raise ApiError("Leave request not found.", 404)
++        raise ApiError("XXLeave request not found.XX", 404)
+     return leave_request
+=== app.api.leaves.x_get_request_or_404__mutmut_23
+# app.api.leaves.x_get_request_or_404__mutmut_23: survived
+--- app/api/leaves.py
++++ app/api/leaves.py
+@@ -3,5 +3,5 @@
+     if leave_request is None:
+         raise ApiError("Leave request not found.", 404)
+     if leave_request.user_id != user.id and not user.is_admin:
+-        raise ApiError("Leave request not found.", 404)
++        raise ApiError("leave request not found.", 404)
+     return leave_request
+]633;E;read m;82aa2918-90d6-435a-b8eb-9b76118c4584]633;C=== app.services.x_balance_for__mutmut_5
+=== app.api.leaves.x_get_request_or_404__mutmut_24
+]633;E;read m;82aa2918-90d6-435a-b8eb-9b76118c4584]633;C=== app.services.x_balance_for__mutmut_5
+=== app.api.leaves.x_get_request_or_404__mutmut_24

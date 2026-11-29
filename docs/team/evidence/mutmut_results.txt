@@ -1,7 +1,3 @@
-/home/claude/lm/backend/.venv/lib/python3.12/site-packages/mutmut/configuration.py:143: UserWarning: The config paths_to_mutate is deprecated. Please rename it to source_paths
-  warnings.warn("The config paths_to_mutate is deprecated. Please rename it to source_paths")
-/home/claude/lm/backend/.venv/lib/python3.12/site-packages/mutmut/configuration.py:152: UserWarning: The config tests_dir is deprecated. Please add the path to pytest_add_cli_args_test_selection instead
-  warnings.warn(
     app.services.x_ensure_leave_types__mutmut_1: killed
     app.services.x_ensure_leave_types__mutmut_2: killed
     app.services.x_ensure_leave_types__mutmut_3: killed

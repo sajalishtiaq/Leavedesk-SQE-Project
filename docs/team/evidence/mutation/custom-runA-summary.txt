@@ -1,0 +1,7 @@
+custom operators: total=46 killed=40 survived=6 score=87.0%
+  BALANCE: killed=4 survived=0
+  LIMIT: killed=10 survived=2
+  OWNER: killed=6 survived=2
+  ROLE: killed=6 survived=0
+  STATUS: killed=12 survived=2
+  USED: killed=2 survived=0
