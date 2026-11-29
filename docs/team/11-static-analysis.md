@@ -46,7 +46,11 @@ Cross-check: Sonar's 344 lines and 122 conditions equal the coverage.py totals (
 | Coverage | Share of lines and branches executed by tests. | 100 % on our business-logic scope. It is not whole-application coverage. |
 | Ratings A to E | A summary per quality dimension; the quality gate is built on them. | Reliability C, security A, maintainability A. |
 
-[verify: open the S8786 issue and check its software-quality impact. If it is classed as reliability, keep this sentence:]
+The dashboard shows reliability C because the one open issue, `python:S8786` (regular expression with super-linear
+backtracking), is classed as a **reliability** issue in SonarQube's MQR mode. The quality gate still passes because our gate
+condition uses the classic `reliability_rating` metric, which is based on **bugs** (0 in our run), not on MQR issues.
+This is a mismatch between two views of the same code. We kept the gate as it is and report the issue as an open
+finding (see 11.4).
 The gate passes although the dashboard shows reliability C because our gate uses the classic `reliability_rating`
 metric (based on bugs, which is 0), whereas the MQR dashboard rates the S8786 finding as a reliability issue.
 
@@ -91,6 +95,3 @@ Sonar reports complexity per file, so we hand-calculated every function in servi
 | validate_leave_window | 66 to 97 | 10 |
 | approve_request | 100 to 119 | 2 |
 | Total | | 23 |
-
-If comprehensions are counted (line 9 and line 49), the total is 25.
-SonarQube reports for services.py (evidence/sonar/sonar-complexity-by-file.png).
