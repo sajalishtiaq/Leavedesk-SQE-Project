@@ -14,7 +14,6 @@ from app.utils import Validator
 
 from .. import helpers as h
 
-pytestmark = pytest.mark.xfail(strict=True, reason="DEF-001 open: OverflowError not handled")
 
 
 def test_unit_integer_infinity_rejected_cleanly():
