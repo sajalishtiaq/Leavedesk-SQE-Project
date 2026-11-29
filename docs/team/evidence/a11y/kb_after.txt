@@ -1,0 +1,7 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › tests/a11y.spec.ts:23:1 › KB-1 keyboard: focus order through the apply form and keyboard submit (12.2s)
+  ✓  2 [chromium] › tests/a11y.spec.ts:88:1 › KB-2 apply form: focus enters the dialog, errors are announced and linked, focus returns on close (5.1s)
+
+  2 passed (26.0s)

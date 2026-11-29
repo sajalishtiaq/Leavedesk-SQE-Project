@@ -1,0 +1,41 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/a11y.spec.ts:88:1 › KB-2 apply form: focus enters the dialog, errors are announced and linked, focus returns on close (15.0s)
+
+
+  1) [chromium] › tests/a11y.spec.ts:88:1 › KB-2 apply form: focus enters the dialog, errors are announced and linked, focus returns on close 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      92 |
+      93 |   // 1) focus is inside the dialog as soon as it opens
+    > 94 |   await expect.poll(() => page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]'))).toBe(true);
+         |                                                                                                      ^
+      95 |
+      96 |   // 2) submit the empty form: the Reason field is flagged, and its error is linked and announced
+      97 |   await dialog.getByRole('button', { name: 'Send request' }).click();
+        at /mnt/c/Users/hp/Downloads/Leavedesk-SQE-Project/e2e/tests/a11y.spec.ts:94:102
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-KB-2-apply-form-focus-328f8-nked-focus-returns-on-close-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-KB-2-apply-form-focus-328f8-nked-focus-returns-on-close-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-KB-2-apply-form-focus-328f8-nked-focus-returns-on-close-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/a11y-KB-2-apply-form-focus-328f8-nked-focus-returns-on-close-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/a11y.spec.ts:88:1 › KB-2 apply form: focus enters the dialog, errors are announced and linked, focus returns on close 

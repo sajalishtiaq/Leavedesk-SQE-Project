@@ -1,0 +1,16 @@
+
+Running 11 tests using 1 worker
+
+  ✓   1 [chromium] › tests/uc1-apply.spec.ts:15:3 › UC-1 Apply for leave › UC1-MAIN valid single-day request is created as pending (9.1s)
+  ✓   2 [chromium] › tests/uc1-apply.spec.ts:30:3 › UC-1 Apply for leave › UC1-A1 sick leave type (6.7s)
+  ✓   3 [chromium] › tests/uc1-apply.spec.ts:43:3 › UC-1 Apply for leave › UC1-A2 range spanning a weekend counts only working days (4.5s)
+  ✓   4 [chromium] › tests/uc1-apply.spec.ts:53:3 › UC-1 Apply for leave › UC1-E1 reason too short is rejected, then corrected (4.6s)
+  ✓   5 [chromium] › tests/uc1-apply.spec.ts:68:3 › UC-1 Apply for leave › UC1-E2 more days than the balance: server explains, then corrected (4.3s)
+  ✓   6 [chromium] › tests/uc1-apply.spec.ts:83:3 › UC-1 Apply for leave › UC1-E3 overlapping request is refused, no duplicate created (4.1s)
+  ✓   7 [chromium] › tests/uc2-review.spec.ts:22:3 › UC-2 Review leave › UC2-MAIN approve pending request consumes balance (4.2s)
+  ✓   8 [chromium] › tests/uc2-review.spec.ts:33:3 › UC-2 Review leave › UC2-A1 reject with a note leaves balance unchanged (4.0s)
+  ✓   9 [chromium] › tests/uc2-review.spec.ts:47:3 › UC-2 Review leave › UC2-A2 approved request is listed under the Approved tab (5.3s)
+  ✓  10 [chromium] › tests/uc2-review.spec.ts:58:3 › UC-2 Review leave › UC2-E1 reject without a note shows what to correct (4.3s)
+  ✓  11 [chromium] › tests/uc2-review.spec.ts:72:3 › UC-2 Review leave › UC2-E2 second approval fails when balance is exhausted (5.8s)
+
+  11 passed (1.1m)

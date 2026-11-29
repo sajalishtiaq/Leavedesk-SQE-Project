@@ -146,7 +146,12 @@ export default function ApplyLeaveModal({
             <span className="field__label">Leave type</span>
             <span className="input-wrap">
               <Sun size={17} className="input-wrap__icon" />
-              <select value={form.leave_type_id} onChange={update("leave_type_id")}>
+              <select
+                value={form.leave_type_id}
+                onChange={update("leave_type_id")}
+                aria-invalid={Boolean(errors.leave_type_id)}
+                aria-describedby={errors.leave_type_id ? "apply-type-error" : undefined}
+              >
                 <option value="" disabled>
                   Select a leave type
                 </option>
@@ -161,7 +166,9 @@ export default function ApplyLeaveModal({
               <span className="field__hint">{selectedType.description}</span>
             )}
             {errors.leave_type_id && (
-              <span className="field__error">{errors.leave_type_id}</span>
+              <span id="apply-type-error" className="field__error" role="alert">
+                {errors.leave_type_id}
+              </span>
             )}
           </label>
 
@@ -173,10 +180,14 @@ export default function ApplyLeaveModal({
                 value={form.start_date}
                 onChange={update("start_date")}
                 min={todayISO()}
+                aria-invalid={Boolean(errors.start_date)}
+                aria-describedby={errors.start_date ? "apply-start-error" : undefined}
               />
             </span>
             {errors.start_date && (
-              <span className="field__error">{errors.start_date}</span>
+              <span id="apply-start-error" className="field__error" role="alert">
+                {errors.start_date}
+              </span>
             )}
           </label>
 
@@ -188,10 +199,14 @@ export default function ApplyLeaveModal({
                 value={form.end_date}
                 onChange={update("end_date")}
                 min={form.start_date || todayISO()}
+                aria-invalid={Boolean(errors.end_date)}
+                aria-describedby={errors.end_date ? "apply-end-error" : undefined}
               />
             </span>
             {errors.end_date && (
-              <span className="field__error">{errors.end_date}</span>
+              <span id="apply-end-error" className="field__error" role="alert">
+                {errors.end_date}
+              </span>
             )}
           </label>
         </div>
@@ -249,13 +264,19 @@ export default function ApplyLeaveModal({
             value={form.reason}
             onChange={update("reason")}
             maxLength={500}
+            aria-invalid={Boolean(errors.reason)}
+            aria-describedby={errors.reason ? "apply-reason-error" : undefined}
             placeholder="A short note for your manager — travel plans, a family event, or an appointment."
           />
           <span className="field__hint field__hint--row">
             <span>This helps your manager plan cover for your work.</span>
             <span>{form.reason.length}/500</span>
           </span>
-          {errors.reason && <span className="field__error">{errors.reason}</span>}
+          {errors.reason && (
+            <span id="apply-reason-error" className="field__error" role="alert">
+              {errors.reason}
+            </span>
+          )}
         </label>
       </form>
     </Modal>

@@ -1,0 +1,6 @@
+
+> lighthouse
+> node lighthouse.mjs
+
+login_after_signin_dashboard { accessibility: 100, 'best-practices': 100, seo: 91 }
+my_leave_uc1_uc3 { accessibility: 100, 'best-practices': 100, seo: 91 }

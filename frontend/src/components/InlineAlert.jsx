@@ -10,7 +10,10 @@ const ICONS = {
 export default function InlineAlert({ tone = "info", children }) {
   const Icon = ICONS[tone] || Info;
   return (
-    <div className={`inline-alert inline-alert--${tone}`} role="status">
+    <div
+      className={`inline-alert inline-alert--${tone}`}
+      role={tone === "error" ? "alert" : "status"}
+    >
       <Icon size={17} />
       <div>{children}</div>
     </div>
