@@ -3,25 +3,21 @@
 ## 14.1 What was tested
 | Area | Result | Evidence |
 |---|---|---|
-| Unit / white-box | 344 statements and 122 branches, 100 % on the business-logic modules; MCC and MC/DC on the review, cancel and overlap decisions | 12-white-box-mcc-mcdc.md |
-| API / integration | 236 tests: EP and 3-point BVA on all inputs (71 generated cases), rejections, invalid transitions, repeated requests, read-back after success and rejection | 16-api-testing.md |
-| Test-data generation | OpenAPI spec, generator, regeneration after two constraint changes | 17-test-data-generation.md |
-| Mutation | mutmut 98.9% (4 equivalent mutants), custom operators 95.7% (2 equivalent) | 10-mutation-testing.md |
-| Static analysis | SonarQube quality gate passed; 0 bugs, 0 duplication, 1 open smell (S8786), CSRF rule S4502 judged not applicable | 11-static-analysis.md |
-| Browser E2E | 4 use cases, 12 flows | 03-use-cases.md, Playwright report |
-| Usability / accessibility | axe and Lighthouse before and after one screen fix | 08-usability-accessibility.md |
-| Security | access matrix 9/9, ZAP passive scan, dependency audit | 07-security-assessment.md |
-| Performance and recovery | p95 and failures at 1 and 5 users, 2 runs each; 3 recovery tests | 05-performance-plan.md |
-| CI | all checks required on main; one fix PR (red then green) and one blocked PR | 06-ci-quality-gate.md |
-
-## 14.2 Not tested and deviations
-Not tested: two different pending requests approved at the same moment (a race on `used_days`), only the balance-row race was
-reproduced (DEF-009); other browsers, mobile, large data volumes, MySQL, active security scanning. Deviations: unit and API tests
-freeze the date to 2027-03-10 and use cheap password hashing; E2E tests run serially on one SQLite database.
-
-## 14.3 Open defects
-Open: DEF-002, 003, 004, 005, 006, 007, 008, 009, 010. Closed: DEF-001. Open Major: DEF-003, DEF-004, DEF-009.
-
+| Unit / white-box | Done: 344 statements, 122 branches, 100 % | `coverage report`, 12-white-box-mcc-mcdc.md |
+| API / integration | Done: EP + 3-point BVA (hand-written + 71 generated cases), rejections, invalid transitions, repeated requests, read-back | `tests/team/api` |
+| Test-data generation | Done: spec -> EP/BVA; regeneration demo (2 constraints changed) | `evidence/regeneration_demo.txt` |
+| Mutation | Done: mutmut 98.9 % (4 equivalent), custom operators 95.7 % (2 equivalent) | `10-mutation-testing.md` |
+| Performance + recovery | Done: p95 and failure % at 1 and 5 VUs, 2 runs each; 3 recovery tests | 05-performance-plan.md |
+| Security | Partly: source review, dependency audit done; Playwright access matrix + ZAP passive **to run** | 07-security-assessment.md |
+| Browser E2E (4 UCs, 22 flows) | **Written, not executed by the AI** - run `cd e2e && npm test` | 03-use-cases.md |
+| Accessibility (axe, Lighthouse, keyboard) | **Written, to run**; before/after fix pending | 08-usability-accessibility.md |
+| SonarQube / GitHub Actions | **Configured, to run**; thresholds justified | 06-ci-quality-gate.md |
+## 14.2 Not tested / deviations
+* Concurrent approvals of two different pending requests (TOCTOU on `used_days`) - only the balance-row creation race was reproduced (DEF-009).
+* Cross-browser, mobile, large data volumes, MySQL backend.
+* Deviation: unit/API tests freeze the date and use cheap password hashing for speed/determinism (documented).
+## 14.3 Open defects (9)
+DEF-001, 002, 003, 004, 005, 006, 007, 008, 009 - see 09-defect-log.md. Open Major: **001, 003, 004, 009**.
 ## 14.4 Residual risk per risk
 | Risk | Score | What the testing showed | Residual |
 |---|---|---|---|

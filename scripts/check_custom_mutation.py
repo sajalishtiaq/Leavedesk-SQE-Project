@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-# Documented equivalent mutants (see docs/team/evidence/mutation_analysis.md)
+# Documented equivalent mutants (see docs/team/10-mutation-testing.md)
 EQUIVALENT = {"max_length=20 +1", "max_length=20 -1"}
 results = json.loads((ROOT / "docs/team/evidence/custom_mutation_results.json").read_text())
 bad = [r for r in results if r["status"] == "survived" and r["mutation"] not in EQUIVALENT]
