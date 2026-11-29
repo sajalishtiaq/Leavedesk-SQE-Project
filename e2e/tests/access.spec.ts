@@ -50,7 +50,10 @@ test('ACC access decisions across roles', async ({ request, page }) => {
   r = await request.post(`${url}/review`, { headers: bearer(admin), data: { decision: 'approve' } });
   record('admin', 'approve employee request', '200', String(r.status()), `POST ${url}/review`);
 
-  await uiLogin(page, alice.email, alice.password);
+    await uiLogin(page, alice.email, alice.password);
   await page.goto('/approvals');
+  // The guard is a client-side redirect, so wait up to 5 s for it. If it never happens the URL still contains
+  // "approvals" and the check records "shown" (a real failure).
+  await page.waitForURL((u) => !/approvals/.test(u.pathname), { timeout: 5000 }).catch(() => {});
   record('employee (UI)', 'open admin approvals screen', 'redirected', /approvals/.test(page.url()) ? 'shown' : 'redirected', page.url());
 });
