@@ -67,7 +67,7 @@ class Validator:
             return None
         try:
             parsed = int(value)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             self.errors[key] = f"{label} must be a whole number."
             return None
         if parsed < minimum:
