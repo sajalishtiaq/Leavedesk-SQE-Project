@@ -6,7 +6,7 @@
 | Unit / white-box | Done: 344 statements, 122 branches, 100 % | `coverage report`, 12-white-box-mcc-mcdc.md |
 | API / integration | Done: EP + 3-point BVA (hand-written + 71 generated cases), rejections, invalid transitions, repeated requests, read-back | `tests/team/api` |
 | Test-data generation | Done: spec -> EP/BVA; regeneration demo (2 constraints changed) | `evidence/regeneration_demo.txt` |
-| Mutation | Done: mutmut 98.9 % (4 equivalent), custom operators 95.7 % (2 equivalent) | `evidence/mutation_analysis.md` |
+| Mutation | Done: mutmut 98.9 % (4 equivalent), custom operators 95.7 % (2 equivalent) | `10-mutation-testing.md` |
 | Performance + recovery | Done: p95 and failure % at 1 and 5 VUs, 2 runs each; 3 recovery tests | 05-performance-plan.md |
 | Security | Partly: source review, dependency audit done; Playwright access matrix + ZAP passive **to run** | 07-security-assessment.md |
 | Browser E2E (4 UCs, 22 flows) | **Written, not executed by the AI** - run `cd e2e && npm test` | 03-use-cases.md |

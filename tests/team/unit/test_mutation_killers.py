@@ -1,4 +1,4 @@
-"""Tests added after surviving-mutant analysis (see docs/team/evidence/mutation_analysis.md).
+"""Tests added after surviving-mutant analysis (see docs/team/10-mutation-testing.md).
 
 Weak-assertion survivors: error messages were never asserted exactly.
 Missing-test survivors: balance_for filters, balances_for ordering, overlap exclude_id.
