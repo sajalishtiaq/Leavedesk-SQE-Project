@@ -19,14 +19,15 @@ Severity: Critical = data loss/security breach in normal use, Major = rule bypas
 Lifecycle: New -> Triaged -> In progress -> Fixed -> Verified -> Closed (or Reopened). Reopen count so far: 0 (reopen rate 0 / 0).
 
 ## 9.2 Pareto by category (9 defects)
-| Category | Count | % | Cumulative % |
-|---|---|---|---|
-| Security config | 3 | 33.3 | 33.3 |
-| Input validation | 2 | 22.2 | 55.6 |
-| Business rule | 1 | 11.1 | 66.7 |
-| Dependency | 1 | 11.1 | 77.8 |
-| Maintainability | 1 | 11.1 | 88.9 |
-| Concurrency / data integrity | 1 | 11.1 | 100.0 |
+| Category                     | Count | %   | Cumulative % |
+|------------------------------|------:|----:|-------------:|
+| Security config              | 3     | 30% | 30%          |
+| Input validation             | 2     | 20% | 50%          |
+| Business rule                | 1     | 10% | 60%          |
+| API design                   | 1     | 10% | 70%          |
+| Dependency                   | 1     | 10% | 80%          |
+| Maintainability              | 1     | 10% | 90%          |
+| Concurrency / data integrity | 1     | 10% | 100%         |
 Security configuration and input validation account for 56 % of defects. Process actions: configuration checklist (secure defaults), generator-driven negative-input tests (`tools/gen_test_data.py`), and a concurrency check in the performance suite (this is how DEF-009 was found).
 Note on severity: DEF-009 has the highest *business* impact of the functional defects (user-visible 500 on first use of a year, repeatable under 5 users).
 
