@@ -72,3 +72,12 @@ Open the PR, link both runs in the report (this proves fails-before / passes-aft
 ## Pull request blocked by the pipeline
 `scripts/make_blocked_pr.sh` creates branch `demo/blocked-balance-rule` that changes the balance rule (`remaining_days < days` -> `<=`)
 in `services.py`. Boundary tests fail, so `tests-and-coverage` fails and the PR cannot be merged. Keep the PR **open** and screenshot the red checks.
+
+## Pull-request evidence
+| PR | Purpose | Result | Evidence |
+|---|---|---|---|
+| #24 fix/def-001-integer-overflow | Documented fix for DEF-001 (HTTP 500 on `leave_type_id: 1e400`) | Commit 1 (regression tests enabled): checks red. Commit 2 (one-line fix in `Validator.integer`): checks green. Merged. | fix-pr-red.png, fix-pr-green.png |
+| #25 demo/blocked-balance-rule | Deliberate off-by-one in the balance rule (`<` changed to `<=`) | Blocked: `tests-and-coverage` failed on [list the failing tests]; branch protection prevented the merge. Left open. | blocked-pr.png, blocked-pr-log.png |
+Why it was blocked: the balance rule is the shared-record rule (risk PR1). A request for exactly the remaining days must be accepted, and
+the boundary tests (just below, at, just above) detect the change at once. After the fix merged, the xfailed tests dropped from 6 to 4
+(only DEF-002 and DEF-009 remain open).
