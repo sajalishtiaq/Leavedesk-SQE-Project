@@ -88,7 +88,7 @@ def validate_leave_window(user, leave_type, start, end, year):
     balance = None
     if not errors:
         balance = balance_for(user, leave_type, year)
-        if balance.remaining_days < days:
+        if balance.remaining_days <= days:
             errors["leave_type_id"] = (
                 f"Only {balance.remaining_days} day(s) of {leave_type.name} "
                 f"remain for {year}."
