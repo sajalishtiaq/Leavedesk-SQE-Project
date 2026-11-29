@@ -150,3 +150,8 @@ def test_admin_required_decorator_on_team_endpoint(client, employee, admin, auth
     assert client.get("/api/team", headers=auth(employee)).status_code == 403
     assert client.get("/api/team", headers=auth(admin)).status_code == 200
     assert client.get("/api/team").status_code == 401
+
+
+@pytest.mark.parametrize("url", ["/api/leave-balances", "/api/leave-types", "/api/leave-requests/1"])
+def test_read_endpoints_require_authentication(client, url):
+    assert client.get(url).status_code == 401

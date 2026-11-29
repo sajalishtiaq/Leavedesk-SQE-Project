@@ -157,3 +157,11 @@ def test_apply_overlap_is_per_employee(client, employee, other_employee, auth, m
 
 def test_admin_can_apply_too(client, admin, auth):
     assert post(client, auth(admin), h.payload()).status_code == 201
+
+def test_apply_response_body_has_expected_fields(client, employee, auth):
+    res = post(client, auth(employee), h.payload(start=h.MON, end=h.MON))
+    body = res.get_json()
+    assert res.status_code == 201
+    assert set(body) == {"id", "employee", "leave_type", "start_date", "end_date", "days", "reason",
+                         "status", "reviewed_by", "reviewed_at", "review_note", "created_at", "updated_at"}
+    assert body["status"] == "pending" and body["reviewed_by"] is None and body["employee"]["id"] == employee.id
